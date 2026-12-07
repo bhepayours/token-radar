@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="pulse" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>TOKEN RADAR</h1>
+      <p class="tagline">Which protocol without a token is worth farming next — and what to do about it.</p>
+    </div>
+  </div>
+  <dl class="stats" id="stats"></dl>
+</header>
+
+<section class="model" id="model" aria-label="How the radar scores a protocol"></section>
+
+<nav class="tabs" aria-label="Views">
+  <button type="button" id="tab-board" class="tab active" data-view="board">Pre-token board</button>
+  <button type="button" id="tab-live" class="tab" data-view="live">Already trading</button>
+</nav>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <label class="field grow">Search
+    <input id="q" type="search" placeholder="Protocol name or slug…" autocomplete="off">
+  </label>
+  <label class="field">Category
+    <select id="category"><option value="">All categories</option></select>
+  </label>
+  <label class="field">Chain
+    <select id="chain"><option value="">All chains</option></select>
+  </label>
+  <label class="field">Risk
+    <select id="risk">
+      <option value="">Any risk</option>
+      <option value="Low">Low</option>
+      <option value="Medium">Medium</option>
+      <option value="High">High</option>
+    </select>
+  </label>
+  <label class="field">Sort by
+    <select id="sort">
+      <option value="value">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day change</option>
+      <option value="age">Age (days tracked)</option>
+      <option value="risk">Risk (low first)</option>
+    </select>
+  </label>
+  <label class="check"><input id="watchlist-only" type="checkbox"> Watchlist only</label>
+</section>
+
+<p class="count" id="count" role="status"></p>
+
+<main class="board-wrap">
+  <table class="board" id="board">
+    <thead>
+      <tr>
+        <th data-sort="value" class="num">#</th>
+        <th data-sort="name">Protocol</th>
+        <th>Category</th>
+        <th>Chains</th>
+        <th data-sort="tvl" class="num">TVL</th>
+        <th data-sort="change" class="num">7d</th>
+        <th data-sort="value" class="num">Implied value</th>
+        <th data-sort="risk" class="num">Risk</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>No protocol matches this filter. Clear the search or widen the filters.</p>
+</main>
+
+<aside class="detail" id="detail" aria-label="Protocol detail" hidden>
+  <button type="button" class="close" id="detail-close" aria-label="Close detail">×</button>
+  <div id="detail-body"></div>
+</aside>
+
+<footer class="foot">
+  <h2>How to read this board</h2>
+  <p><strong>Implied value is the radar's own claim, not a price.</strong> It says what a protocol's token
+  would be worth if its record stayed as it is — its TVL, its seven-day growth, how long it has run
+  with no token, and how many chains it runs on. It does not predict whether or when a token is issued.</p>
+  <p><strong>“Records no token” is DefiLlama's record, not proof.</strong> A protocol on this board may still
+  have a token its DefiLlama record does not carry. Wrapped, staked and bridged products of a token that
+  already trades are left off the board on purpose: they are not a launch that has not happened yet.</p>
+  <p><strong>Farm plans are a starting point.</strong> Every step names what it costs and how long it takes.
+  Check the protocol's own site before you move funds, never pay anyone to claim for you, and never farm
+  with money you cannot afford to lose. Data: DefiLlama protocol snapshot, sealed for this board.</p>
+  <p class="src" id="source"></p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
